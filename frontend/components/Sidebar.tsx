@@ -1,34 +1,66 @@
-import { FiPlus, FiTrash2, FiMessageSquare, FiX } from "react-icons/fi";
+import {
+  FiSidebar,
+  FiPlus,
+  FiTrash2,
+  FiMessageSquare,
+  FiX,
+} from "react-icons/fi";
 import { PiScales } from "react-icons/pi";
 import type { useChat } from "@/hooks/useChatMessage";
 export default function Sidebar({
   chat,
+  collapsed,
+  toggle,
+  closeButton,
+  onSelect,
   close,
 }: {
+  collapsed: boolean;
+  toggle: () => void;
+  onSelect: () => void;
+  closeButton: React.RefObject<HTMLButtonElement | null>;
   chat: ReturnType<typeof useChat>;
   close: () => void;
 }) {
+  const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
   return (
-    <aside>
+    <aside id="research-sidebar">
       <div className="brand">
         <PiScales />
-        LegalRAG
-        <button className="mobile" aria-label="Close menu" onClick={close}>
+        <span>LegalRAG</span>
+        <button
+          className="sidebar-toggle"
+          aria-expanded={!collapsed}
+          aria-controls="research-history"
+          aria-label={label}
+          title={label}
+          onClick={toggle}
+        >
+          <FiSidebar />
+        </button>
+        <button
+          ref={closeButton}
+          className="mobile"
+          aria-label="Close menu"
+          onClick={close}
+        >
           <FiX />
         </button>
       </div>
       <button
         className="primary"
+        title="New research"
+        aria-label="New research"
         disabled={chat.busy}
         onClick={() => {
           chat.open("");
-          close();
+          onSelect();
         }}
       >
-        <FiPlus /> New research
+        <FiPlus /> <span>New research</span>
       </button>
       <h3>Recent research</h3>
-      <nav>
+      <nav id="research-history" aria-label="Recent research">
         {chat.history.length === 0 && (
           <p>Your conversations will appear here.</p>
         )}
@@ -38,7 +70,7 @@ export default function Sidebar({
               disabled={chat.busy}
               onClick={() => {
                 chat.open(h.id);
-                close();
+                onSelect();
               }}
             >
               <FiMessageSquare />
