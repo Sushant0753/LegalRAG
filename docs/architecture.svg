@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1010" width="1600" height="1010" role="img" aria-labelledby="title desc">
+<title id="title">LegalRAG cloud architecture</title>
+<desc id="desc">The Next.js frontend sends questions to FastAPI. FastEmbed embeds the query, Qdrant returns passages, and Groq generates an answer. Citation previews use stored metadata and a verified PDF. A separate ingestion job indexes public PDFs.</desc>
+<defs>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#e6ebf1"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#364459"/></marker>
+  <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#0076db"/><stop offset="1" stop-color="#8754e8"/></linearGradient>
+  <g id="user" stroke="#182432" stroke-width="3" fill="white"><circle r="32"/><circle cy="-9" r="10"/><path d="M-18 22Q-18 3 0 3T18 22" fill="none"/></g>
+  <g id="web"><rect x="-37" y="-30" width="74" height="60" rx="7" fill="#172333"/><path d="M-37 -14H37" stroke="white" stroke-width="2"/><path d="M0 -8L18 20H-18Z" fill="white"/><circle cx="-26" cy="-22" r="3" fill="white"/><circle cx="-16" cy="-22" r="3" fill="white"/></g>
+  <g id="api"><circle r="34" fill="#008b81"/><path d="M6 -27L-18 4H-2L-7 27L19 -6H3Z" fill="white"/></g>
+  <g id="search"><rect x="-33" y="-33" height="66" width="66" rx="11" fill="#0878ce"/><g stroke="white" stroke-width="5" fill="none"><circle cx="-5" cy="-5" r="15"/><path d="M6 6L23 23M-13 0V-8M-5 2V-14M3 0V-6"/></g></g>
+  <g id="db"><path fill="#295f91" d="M-34 -22H34V22A34 12 0 0 1-34 22Z"/><ellipse cy="-22" rx="34" ry="12" fill="#72abde"/><path d="M-34 -8a34 12 0 0 0 68 0M-34 7a34 12 0 0 0 68 0" fill="none" stroke="white" stroke-width="3"/></g>
+  <g id="spark"><rect x="-34" y="-34" width="68" height="68" rx="14" fill="url(#violet)"/><path fill="white" d="M-5 -23L2 -3L22 3L2 9L-5 28L-11 9L-29 3L-11 -3ZM17 -26L20 -18L28 -15L20 -12L17 -4L14 -12L6 -15L14 -18Z"/></g>
+  <g id="ai"><path fill="#0878ce" d="M-34 -19Q-34 -30 -22 -30H22Q34 -30 34 -19V10Q34 21 22 21H-7L-24 34V21Q-34 21 -34 10Z"/><path d="M-19 -14H19M-19 -3H19M-19 8H5" stroke="white" stroke-width="4"/></g>
+  <g id="file"><path d="M-26 -33H8L26 -15V33H-26Z M8 -33V-15H26" stroke="#526579" stroke-width="3" fill="white"/><text y="15" class="name">CSV</text></g>
+  <g id="pdf"><rect x="-30" y="-25" width="50" height="60" rx="3" fill="#f6bbba"/><rect x="-20" y="-34" width="52" height="62" rx="4" fill="#c63f47"/><text x="6" y="4" style="fill:white;font-weight:bold">PDF</text></g>
+  <g id="page"><rect x="-26" y="-33" width="52" height="66" rx="4" fill="white" stroke="#0878ce" stroke-width="3"/><path d="M-20 0H20" stroke="#ffda58" stroke-width="12"/><path d="M-17 -16H17M-17 0H17M-17 16H7" stroke="#344960" stroke-width="3"/></g>
+  <g id="job" stroke="#0878ce" fill="white"><rect x="-32" y="-30" width="64" height="60" rx="6" stroke-width="4"/><path d="M-18 -21V21M-6 -21V21M6 -21V21M18 -21V21" stroke-width="6"/></g>
+</defs>
+<style>
+text{font:18px Arial,sans-serif;fill:#435269;text-anchor:middle}
+.name,.head{font-size:21px;font-weight:700;fill:#192738}
+.head{fill:#006abb;text-anchor:start}
+.box{stroke:#0079d3;stroke-width:3;fill:none}
+.wire{fill:none;stroke:#364459;stroke-width:2.3;marker-end:url(#arrow)}
+.both{marker-start:url(#arrow)}
+.check{stroke-dasharray:8 6}
+.label{paint-order:stroke;stroke:white;stroke-width:6px;stroke-linejoin:round}
+</style>
+<rect width="1600" height="1010" fill="white"/><rect width="1600" height="1010" fill="url(#grid)"/>
+<rect class="box" x="316" y="90" width="868" height="502" rx="9"/>
+<text class="head" x="316" y="51" style="font-size:32px;fill:#192738">LegalRAG · Cloud architecture</text>
+<text class="head" x="338" y="125">FastAPI backend in Docker</text>
+<rect class="box" x="316" y="622" width="1228" height="206" rx="9"/>
+<text class="head" x="338" y="655">Document ingestion · Run separately</text>
+<g class="wire both">
+  <path d="M128 147V175" style="marker-start:none"/>
+  <path d="M178 213H469"/>
+  <path d="M561 213H920"/>
+  <path d="M1010 213H1364"/>
+  <path d="M514 315V411"/>
+  <path d="M175 459H469"/>
+  <path d="M235 284H274V371H503a11 11 0 0 1 22 0H965V414"/>
+  <path d="M1009 459H1367"/>
+  <path d="M1092 419V348H1360V333" style="marker-end:none"/>
+</g>
+<g class="wire"><path d="M553 704H919"/><path d="M1011 704H1365"/><path d="M1080 672V605H1410V565" class="check"/></g>
+<g class="label">
+  <text x="325" y="192">Question + optional file</text><text x="325" y="242">Answer + citations</text>
+  <text x="741" y="192">Search query</text><text x="741" y="242">Ranked passages</text>
+  <text x="1187" y="192">Query vector</text><text x="1187" y="242">Matching text</text>
+  <text x="321" y="437">Prompt + evidence</text><text x="321" y="489">Generated answer</text>
+  <text x="448" y="344">Context</text><text x="449" y="401">Answer</text>
+  <text x="743" y="361">Citation ID ↔ highlighted page</text>
+  <text x="1252" y="372">Passage metadata</text>
+  <text x="1186" y="442">Read PDF page</text>
+  <text x="735" y="687">Download and parse</text><text x="1186" y="687">Store vectors and text</text>
+  <text x="1254" y="594">Keep a PDF copy</text>
+</g>
+  <g transform="translate(128 53)"><use href="#user"/><text y="62" class="name">Researcher</text><text y="87">Browser</text></g>
+  <g transform="translate(128 213)"><use href="#web"/><text y="62" class="name">Next.js on Vercel</text><text y="87">Chat and PDF viewer</text><text y="110">History in local storage</text></g>
+  <g transform="translate(514 213)"><use href="#api"/><text y="62" class="name">FastAPI</text><text y="87">POST /analyze/</text></g>
+  <g transform="translate(965 213)"><use href="#search"/><text y="62" class="name">Passage retrieval</text><text y="87">FastEmbed · BGE Small</text><text y="110">Provision matching and ranking</text></g>
+  <g transform="translate(1410 213)"><use href="#db"/><text y="62" class="name">Qdrant Cloud</text><text y="87">384-dimensional vectors</text><text y="110">Text, page and source metadata</text></g>
+  <g transform="translate(514 459)"><use href="#ai"/><text y="62" class="name">Answer generation</text><text y="87">Groq API client</text></g>
+  <g transform="translate(965 459)"><use href="#page"/><text y="62" class="name">Citation preview</text><text y="87">GET /sources/{point_id}</text><text y="110">Verify PDF hash and highlight text</text></g>
+  <g transform="translate(1410 459)"><use href="#pdf"/><text y="62" class="name">Source PDFs</text><text y="87">Local copies of public files</text></g>
+  <g transform="translate(128 459)"><use href="#spark"/><text y="62" class="name">Groq</text><text y="87">GPT-OSS 120B</text></g>
+  <g transform="translate(510 704)"><use href="#file"/><text y="62" class="name">Source list</text><text y="87">sources.csv · HTTPS URLs</text></g>
+  <g transform="translate(965 704)"><use href="#job"/><text y="62" class="name">Indexing job</text><text y="87">PyMuPDF and FastEmbed</text></g>
+  <g transform="translate(1410 704)"><use href="#db"/><text y="62" class="name">Qdrant Cloud</text><text y="87">Same collection as above</text></g>
+<rect x="20" y="622" width="268" height="206" fill="white" stroke="#bdc9d5"/>
+<text x="45" y="659" class="head" style="fill:#192738">Legend</text>
+<path d="M43 697H103" class="wire"/><path d="M43 742H103" class="wire both"/><path d="M43 787H103" class="wire check"/>
+<g><text x="120" y="703" style="text-anchor:start">Data flow</text><text x="120" y="748" style="text-anchor:start">Two-way flow</text><text x="120" y="793" style="text-anchor:start">File storage</text></g>
+<rect x="20" y="860" width="1524" height="125" rx="10" stroke="#748296" stroke-width="2.5" stroke-dasharray="10 7" fill="white"/>
+<text x="207" y="908" class="name">Browser storage</text><text x="207" y="943">Saved chats and excerpts</text>
+<text x="605" y="908" class="name">Upload processing</text><text x="605" y="943">PDF, DOCX and image OCR</text>
+<text x="984" y="908" class="name">Source verification</text><text x="984" y="943">SHA-256 before rendering</text>
+<text x="1350" y="908" class="name">Local alternative</text><text x="1350" y="943">Ollama and embedded Qdrant</text>
+</svg>
