@@ -35,6 +35,37 @@ export default function Workspace({ initial = "" }: { initial?: string }) {
   const [menu, setMenu] = useState(false),
     [source, view] = useState<Source>(),
     [text, setText] = useState("");
+  const [collapsed, setCollapsed] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const preference = "legalrag.sidebar.collapsed";
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem(preference) === "true");
+    } catch {
+      // Storage is optional in private browsing.
+    }
+  }, []);
+  function toggleSidebar() {
+    setCollapsed(!collapsed);
+    try {
+      localStorage.setItem(preference, String(!collapsed));
+    } catch {
+      // The toggle still works for this session.
+    }
+  }
+  function dismissMenu() {
+    setMenu(false);
+    menuButton.current?.focus();
+  }
+  useEffect(() => {
+    if (!menu) return;
+    closeButton.current?.focus();
+    const desktop = window.matchMedia("(min-width: 821px)");
+    const reset = () => setMenu(false);
+    desktop.addEventListener("change", reset);
+    return () => desktop.removeEventListener("change", reset);
+  }, [menu]);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => {
     end.current?.scrollIntoView();
@@ -44,23 +75,32 @@ export default function Workspace({ initial = "" }: { initial?: string }) {
   }, [chat.id]);
   const empty = !chat.turns.length;
   return (
-    <div className={menu ? "shell show" : "shell"}>
+    <div
+      className={`shell${menu ? " show" : ""}${collapsed ? " collapsed" : ""}`}
+      onKeyDown={(e) => {
+        if (menu && e.key === "Escape") dismissMenu();
+      }}
+    >
       {menu && (
-        <button
-          className="shade"
-          aria-label="Dismiss"
-          onClick={() => setMenu(false)}
-        />
+        <button className="shade" aria-label="Dismiss" onClick={dismissMenu} />
       )}
       <Sidebar
         chat={chat}
-        close={() => {
-          setMenu(false);
+        collapsed={collapsed}
+        toggle={toggleSidebar}
+        closeButton={closeButton}
+        close={dismissMenu}
+        onSelect={() => {
+          if (menu) dismissMenu();
           setText("");
         }}
       />
       <main>
-        <TopNavbar menu={() => setMenu(true)} />
+        <TopNavbar
+          menuButton={menuButton}
+          expanded={menu}
+          menu={() => setMenu(true)}
+        />
         <section className={empty ? "empty" : ""}>
           {empty ? (
             <div className="intro">
