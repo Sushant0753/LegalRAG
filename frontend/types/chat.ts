@@ -1,26 +1,15 @@
-export type ChatMessage = {
+export type Source = {
   id: string;
-  text: string;
-  isUser: boolean;
-  timeStamp: number;
-  filename?: string;
-  pageNumber?: number | string;
-  paragraphNumber?: number | string;
-
-  // NEW
-  sources?: Array<{
-    source_file: string;
-    page: number;
-    paragraph: number;
-    text_excerpt?: string;
-  }>;
+  source_file: string;
+  page: number;
+  paragraph: number;
+  text_excerpt: string;
+  url?: string;
 };
-
-
-export type ChatSummary = {
-  id: string;
-  userId: string;
-  title: string;
-  lastUpdated: number;
-  createdAt: number;
+export type Turn = {
+  question: string;
+  file?: string;
+  answer?: string;
+  sources?: Source[];
 };
+export type Thread = { id: string; turns: Turn[] };
