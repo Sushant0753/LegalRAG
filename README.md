@@ -2,6 +2,14 @@
 
 A Next.js research interface for a FastAPI backend. FastEmbed runs BGE Small English on the backend CPU. Qdrant stores 384-dimensional vectors, page text and PDF provenance. The source dialog shows a rendered page from the indexed PDF, with text matches highlighted where possible. Page numbers count PDF pages from one, including covers. Retrieved passages can be irrelevant. Verify answers against the original and check subsequent amendments.
 
+## Architecture
+
+[![LegalRAG cloud architecture showing chat, PDF citations and document indexing](docs/architecture.svg)](docs/architecture.svg)
+
+[Open the full-size SVG](docs/architecture.svg)
+
+The indexing job reads PDF links from `backend/sources.csv` and stores passages and vectors in Qdrant. For each question, FastAPI retrieves relevant passages and sends them to Groq with the question and any selected upload text. Opening a citation checks the PDF against its indexed hash before rendering the page.
+
 ## Run locally
 
 Use Python 3.11+ and Node 20+. Install Tesseract for JPEG and PNG OCR. PDF uploads require extractable text.
