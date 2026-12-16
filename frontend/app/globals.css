@@ -1,23 +1,23 @@
 :root {
-  --bg: #faf9f5;
-  --side: #f1f1e9;
+  --bg: #fafbfc;
+  --side: #f0f2f6;
   --card: white;
-  --ink: #1b322c;
-  --muted: #576761;
-  --line: #daddd4;
-  --accent: #18614e;
-  --soft: #dfebe3;
+  --ink: #172237;
+  --muted: #536079;
+  --line: #d9dfea;
+  --accent: #244eb0;
+  --soft: #e4edff;
   --gold: #97652c;
 }
 .dark {
-  --bg: #101c19;
-  --side: #162521;
-  --card: #1b302a;
-  --ink: #eff3ec;
-  --muted: #b3c4be;
-  --line: #354c45;
-  --accent: #96d5bb;
-  --soft: #254438;
+  --bg: #101217;
+  --side: #181b22;
+  --card: #20242e;
+  --ink: #f2f4fa;
+  --muted: #b5bfd2;
+  --line: #373e4d;
+  --accent: #a0beff;
+  --soft: #263759;
   --gold: #deb678;
   color-scheme: dark;
 }
@@ -102,14 +102,14 @@ aside {
 }
 .primary,
 .send {
-  background: #175a48;
+  background: #2854c5;
   color: white;
   justify-content: center;
   padding: 12px;
 }
 .primary:hover:not(:disabled),
 .send:hover:not(:disabled) {
-  background: #24775e;
+  background: #1e419e;
 }
 h3 {
   font-size: 11px;
@@ -192,7 +192,7 @@ p {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 7px 25px #193f3010;
+  box-shadow: 0 7px 25px #16295412;
   padding: 16px;
 }
 .composer:focus-within {
@@ -307,7 +307,7 @@ dialog a {
 }
 dialog::backdrop,
 .shade {
-  background: #091b17a6;
+  background: #090f1da6;
 }
 .mobile,
 .shade {
@@ -341,7 +341,7 @@ dialog::backdrop,
     z-index: 2;
   }
   .shade:hover:not(:disabled) {
-    background: #091b17a6;
+    background: #090f1da6;
   }
   .suggestions {
     grid-template-columns: 1fr;
@@ -372,5 +372,34 @@ dialog::backdrop,
   footer {
     padding: 9px;
     font-size: 11px;
+  }
+}
+
+.brand button svg {
+  font-size: 20px;
+  color: var(--muted);
+}
+.sidebar-toggle {
+  display: none;
+}
+@media (min-width: 821px) {
+  .sidebar-toggle {
+    display: flex;
+  }
+  .shell.collapsed {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .collapsed aside {
+    padding-inline: 14px;
+  }
+  .collapsed .brand > svg,
+  .collapsed aside span,
+  .collapsed aside h3,
+  .collapsed aside nav,
+  .collapsed aside small {
+    display: none;
+  }
+  .collapsed .sidebar-toggle {
+    margin-inline: auto;
   }
 }
