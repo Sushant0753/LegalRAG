@@ -1,30 +1,17 @@
-import { NextRequest } from "next/server";
-
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8011";
-
-export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
-
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
-export async function POST(req: NextRequest) {
-  const form = await req.formData();
-
-  const backendRes = await fetch(`${BACKEND_URL}/analyze`, {
-    method: "POST",
-    body: form, // pass multipart directly
-  });
-
-  if (backendRes.headers.get("content-type")?.includes("application/json")) {
-    const json = await backendRes.json();
-    return Response.json(json, { status: backendRes.status });
+import { backend } from "@/services/backend";
+export const maxDuration = 120;
+export async function POST(req: Request) {
+  try {
+    const response = await fetch(backend + "/analyze/", {
+      method: "POST",
+      body: await req.formData(),
+      signal: req.signal,
+    });
+    return Response.json(await response.json(), { status: response.status });
+  } catch {
+    return Response.json(
+      { detail: "Research server unavailable. Please try again." },
+      { status: 503 },
+    );
   }
-
-  const text = await backendRes.text();
-  return new Response(text, { status: backendRes.status });
 }
